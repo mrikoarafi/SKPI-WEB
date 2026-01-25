@@ -42,6 +42,12 @@
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a href="{{ route('url-mahasiswa.index') }}" class="nav-link {{ request()->routeIs('url-mahasiswa.*') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Pemain Bola</p>
+                            </a>
+                        </li>
 
 
 
@@ -81,6 +87,7 @@
                                 <p>Dosen</p>
                             </a>
                         </li>
+
                         <li class="nav-item">
                             <a href="{{ route('url-kendaraan.index') }}" class="nav-link {{ request()->routeIs('url-kendaraan.*') ? 'active' : '' }}">
                                 <i class="far fa-circle nav-icon"></i>
