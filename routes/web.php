@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\DosenController;
+use App\Http\Controllers\KendaraanController;
 
 
 // Rute autentikasi (login, register, dll)
@@ -14,14 +15,12 @@ Route::get('/', function () {
 });
 
 // Grup middleware untuk yang sudah login
-Route::group(['middleware' => ['auth', 'checklevel:Admin,Dosen,Mahasiswa']], function() {
+Route::group(['middleware' => ['auth', 'checklevel:Admin,Dosen,Mahasiswa']], function () {
     Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-    
+
     Route::resource('url-mahasiswa', MahasiswaController::class);
-    Route::get('url-mahasiswa/destroy/{id}', [MahasiswaController::class, 'destroy'])
-        ->name('url-mahasiswa.destroy');
-    
+
     Route::resource('url-dosen', DosenController::class);
-    Route::get('url-dosen/destroy/{id}', [DosenController::class, 'destroy'])
-        ->name('url-dosen.destroy');
+
+    Route::resource('url-kendaraan', KendaraanController::class);
 });

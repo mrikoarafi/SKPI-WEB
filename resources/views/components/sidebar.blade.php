@@ -21,7 +21,7 @@
             <ul class="nav nav-pills nav-sidebar flex-column">
 
                 <li class="nav-item menu-open">
-                    <a href="#" class="nav-link active">
+                    <a href="#" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
                         <i class="nav-icon fas fa-tachometer-alt"></i>
                         <p>Starter Pages <i class="right fas fa-angle-left"></i></p>
                     </a>
@@ -29,7 +29,7 @@
                     <ul class="nav nav-treeview">
 
                         <li class="nav-item">
-                            <a href="{{ route('home') }}" class="nav-link">
+                            <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
                                 <i class="far fa-circle nav-icon"></i>
                                 <p>Dashboard</p>
                             </a>
@@ -42,37 +42,52 @@
                             </a>
                         </li>
 
+
+
+
                         @auth
-                            @if(auth()->user()->level == 'Admin')
-                                <li class="nav-item">
-                                    <a href="{{ route('url-mahasiswa.index') }}" class="nav-link">
-                                        <i class="far fa-circle nav-icon"></i>
-                                        <p>Mahasiswa</p>
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a href="{{ route('url-dosen.index') }}" class="nav-link">
-                                        <i class="far fa-circle nav-icon"></i>
-                                        <p>Dosen</p>
-                                    </a>
-                                </li>
+                        @if(auth()->user()->level == 'Admin')
+                        <li class="nav-item">
+                            <a href="{{ route('url-mahasiswa.index') }}" class="nav-link {{ request()->routeIs('url-mahasiswa.*') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Mahasiswa</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('url-dosen.index') }}" class="nav-link {{ request()->routeIs('url-dosen.*') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Dosen</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('url-kendaraan.index') }}" class="nav-link {{ request()->routeIs('url-kendaraan.*') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Kendaraan</p>
+                            </a>
+                        </li>
 
-                            @elseif(auth()->user()->level == 'Mahasiswa')
-                                <li class="nav-item">
-                                    <a href="{{ route('url-mahasiswa.index') }}" class="nav-link">
-                                        <i class="far fa-circle nav-icon"></i>
-                                        <p>Mahasiswa</p>
-                                    </a>
-                                </li>
+                        @elseif(auth()->user()->level == 'Mahasiswa')
+                        <li class="nav-item">
+                            <a href="{{ route('url-mahasiswa.index') }}" class="nav-link {{ request()->routeIs('url-mahasiswa.*') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Mahasiswa</p>
+                            </a>
+                        </li>
 
-                            @elseif(auth()->user()->level == 'Dosen')
-                                <li class="nav-item">
-                                    <a href="{{ route('url-dosen.index') }}" class="nav-link">
-                                        <i class="far fa-circle nav-icon"></i>
-                                        <p>Dosen</p>
-                                    </a>
-                                </li>
-                            @endif
+                        @elseif(auth()->user()->level == 'Dosen')
+                        <li class="nav-item">
+                            <a href="{{ route('url-dosen.index') }}" class="nav-link {{ request()->routeIs('url-dosen.*') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Dosen</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('url-kendaraan.index') }}" class="nav-link {{ request()->routeIs('url-kendaraan.*') ? 'active' : '' }}">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Kendaraan</p>
+                            </a>
+                        </li>
+                        @endif
                         @endauth
 
                     </ul>
